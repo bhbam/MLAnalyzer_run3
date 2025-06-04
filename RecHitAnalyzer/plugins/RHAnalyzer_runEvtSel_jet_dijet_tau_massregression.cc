@@ -28,6 +28,8 @@ vector<float> v_mr_jetIsDiTau;
 vector<float> v_mr_jetadR;
 vector<float> v_mr_ma;
 vector<float> v_mr_pta;
+vector<float> v_mr_etaa;
+vector<float> v_mr_phia;
 vector<float> v_mr_jetTaudR;
 vector<float> v_mr_jetTau1dR;
 vector<float> v_mr_jetTau2dR;
@@ -43,7 +45,10 @@ vector<float> v_mr_jetn2dR;
 vector<float> v_mr_tau_jet_m0_;
 vector<float> v_mr_tau_jet_ma_;
 vector<float> v_mr_tau_jet_pta_;
+vector<float> v_mr_tau_jet_etaa_;
+vector<float> v_mr_tau_jet_phia_;
 vector<float> v_mr_tau_jet_pt_;
+vector<float> v_mr_tau_jet_E_;
 vector<float> v_mr_tau_jetPdgIds_;
 vector<float> v_mr_tau_jetIsDiTau_;
 vector<float> v_mr_tau_jetadR_;
@@ -193,7 +198,10 @@ void RecHitAnalyzer::branchesEvtSel_jet_dijet_tau_massregression ( TTree* tree, 
   tree->Branch("jetIsDiTau", &v_mr_tau_jetIsDiTau_);
   tree->Branch("a_m",        &v_mr_tau_jet_ma_);
   tree->Branch("a_pt",       &v_mr_tau_jet_pta_);
+  tree->Branch("a_eta",       &v_mr_tau_jet_etaa_);
+  tree->Branch("a_phi",       &v_mr_tau_jet_phia_);
   tree->Branch("jetpT",      &v_mr_tau_jet_pt_);
+  tree->Branch("jetE",      &v_mr_tau_jet_E_);
   tree->Branch("TaudR",      &v_mr_tau_jetTaudR_);
   tree->Branch("Tau1dR",     &v_mr_tau_jetTau1dR_);
   tree->Branch("Tau2dR",     &v_mr_tau_jetTau2dR_);
@@ -239,6 +247,8 @@ bool RecHitAnalyzer::runEvtSel_jet_dijet_tau_massregression( const edm::Event& i
   v_mr_jetadR.clear();
   v_mr_ma.clear();
   v_mr_pta.clear();
+  v_mr_etaa.clear();
+  v_mr_phia.clear();
   v_mr_jetTaudR.clear();
   v_mr_jetTau1dR.clear();
   v_mr_jetTau2dR.clear();
@@ -263,6 +273,8 @@ bool RecHitAnalyzer::runEvtSel_jet_dijet_tau_massregression( const edm::Event& i
   bool MatchedPseudoScalar = false;
   float a_mass = -99.;
   float a_pt   = -99.;
+  float a_eta   = -99.;
+  float a_phi   = -99.;
   float dRa    = -99.;
   float tausdR =  99.;
   float tau1dR = -99.;
@@ -343,6 +355,8 @@ bool RecHitAnalyzer::runEvtSel_jet_dijet_tau_massregression( const edm::Event& i
 
         a_mass = iGen->mother()->mass();
         a_pt   = iGen->mother()->pt();
+        a_eta   = iGen->mother()->eta();
+        a_phi   = iGen->mother()->phi();
         dRa = reco::deltaR( iJet->eta(),iJet->phi(), iGen->mother()->eta(),iGen->mother()->phi() );
         if ( iGen->mother()->numberOfDaughters() == 2 ){
           if (abs(iGen->mother()->daughter(0)->pdgId()) == 15 && abs(iGen->mother()->daughter(1)->pdgId()) == 15){
@@ -451,6 +465,8 @@ bool RecHitAnalyzer::runEvtSel_jet_dijet_tau_massregression( const edm::Event& i
       v_mr_jetTaudR.push_back( tausdR );
       v_mr_ma.push_back( a_mass );
       v_mr_pta.push_back( a_pt );
+      v_mr_etaa.push_back( a_eta );
+      v_mr_phia.push_back( a_phi );
       v_mr_jetTau1dR.push_back( tau1dR );
       v_mr_jetTau2dR.push_back( tau2dR );
       v_mr_jetTau1pT.push_back( tau1pT );
@@ -486,9 +502,12 @@ void RecHitAnalyzer::fillEvtSel_jet_dijet_tau_massregression ( const edm::Event&
   h_tau_mr_jet_nJet->Fill( vJetIdxs.size() );
 
   v_mr_tau_jet_pt_.clear();
+  v_mr_tau_jet_E_.clear();
   v_mr_tau_jet_m0_.clear();
   v_mr_tau_jet_ma_.clear();
   v_mr_tau_jet_pta_.clear();
+  v_mr_tau_jet_etaa_.clear();
+  v_mr_tau_jet_phia_.clear();
   v_mr_tau_jetIsDiTau_.clear();
   v_mr_tau_jetadR_.clear();
   v_mr_tau_jetTaudR_.clear();
@@ -531,9 +550,12 @@ void RecHitAnalyzer::fillEvtSel_jet_dijet_tau_massregression ( const edm::Event&
 
     // Fill branches
     v_mr_tau_jet_pt_.push_back( iJet->pt() );
+    v_mr_tau_jet_E_.push_back( iJet->energy() );
     v_mr_tau_jet_m0_.push_back( iJet->mass() );
     v_mr_tau_jet_ma_.push_back( v_mr_ma[iJ] );
     v_mr_tau_jet_pta_.push_back( v_mr_pta[iJ] );
+    v_mr_tau_jet_etaa_.push_back( v_mr_etaa[iJ] );
+    v_mr_tau_jet_phia_.push_back( v_mr_phia[iJ] );
     v_mr_tau_jetIsDiTau_.push_back( v_mr_jetIsDiTau[iJ] );
     v_mr_tau_jetadR_.push_back( v_mr_jetadR[iJ] );
     v_mr_tau_jetTaudR_.push_back( v_mr_jetTaudR[iJ] );
