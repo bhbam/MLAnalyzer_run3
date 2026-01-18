@@ -5,8 +5,8 @@ import FWCore.ParameterSet.Config as cms
 from RecoMET.METProducers.METSignificanceParams_cfi import METSignificanceParams
 
 fevt = cms.EDAnalyzer('RecHitAnalyzer'
-    , task                           = cms.string("tau_massregression")
-    # , task                           = cms.string("dijet_ditau")
+    # , task                           = cms.string("tau_massregression")
+    , task                           = cms.string("dijet_ditau")
     #, task                           = cms.string("tau_classification")
     #, task                           = cms.string("jet_ele_classification")
     #, task                           = cms.string("qcd")
@@ -24,7 +24,7 @@ fevt = cms.EDAnalyzer('RecHitAnalyzer'
     , EERecHitCollection             = cms.InputTag('ecalRecHit:EcalRecHitsEE')#RAW
     , reducedEERecHitAODCollection   = cms.InputTag('reducedEcalRecHitsEE')#AOD
     , reducedEERecHitminiAODCollection = cms.InputTag('reducedEgamma:reducedEERecHits')#miniAOD
-    
+
     , HBHERecHitCollection    = cms.InputTag('hbhereco')#RAW
     , reducedHBHERecHitAODCollection    = cms.InputTag('reducedHcalRecHits:hbhereco')#AOD
     , reducedHBHERecHitminiAODCollection= cms.InputTag('reducedEgamma:reducedHBHEHits')#miniAOD reduced Egamma HCAL rechits
